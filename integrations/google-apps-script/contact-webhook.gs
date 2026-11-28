@@ -31,6 +31,9 @@ var TRACKER_FIELDS_ = [
   { header: 'Response / outcome', key: 'responseOutcome' },
   { header: 'Coverage / backlink URL', key: 'coverageBacklinkUrl' },
   { header: 'Stream', key: 'stream' },
+  { header: 'Standardised outcome', key: 'standardisedOutcome', optional: true },
+  { header: 'Reporting cohort', key: 'reportingCohort', optional: true },
+  { header: 'Reply classification', key: 'replyClassification', optional: true },
   { header: 'Outcome Type', key: 'outcomeType', optional: true },
   { header: 'Response Date', key: 'responseDate', optional: true },
   { header: 'Last Activity Date', key: 'lastActivityDate', optional: true }

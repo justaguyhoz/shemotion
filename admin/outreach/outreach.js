@@ -63,11 +63,16 @@ export function filterSnapshot(snapshot, bounds) {
 }
 
 export function summarise(rows, enquiries) {
+  const delivered = rows.filter(row => ["Commercial", "Other"].includes(row.reportingCohort));
+  const commercial = delivered.filter(row => row.reportingCohort === "Commercial");
+  const positive = delivered.filter(row => ["Commercial positive", "Other positive"].includes(row.replyClassification));
+  const human = delivered.filter(row => ["Commercial positive", "Other positive", "Other human reply"].includes(row.replyClassification));
+  const rate = (count, total) => total ? (100 * count / total).toFixed(1) + "%" : "Unavailable";
   return {
     opportunities: rows.length,
-    sent: rows.filter((row) => row.sentDate).length,
-    responses: rows.filter((row) => row.responseDate || row.responseOutcome || row.outcomeType).length,
-    positive: rows.filter((row) => row.outcomeType.toLowerCase() === "positive" || row.status.toLowerCase() === "won").length,
+    humanRate: rate(human.length, delivered.length),
+    positiveRate: rate(positive.length, delivered.length),
+    commercialRate: rate(commercial.filter(row => row.replyClassification === "Commercial positive").length, commercial.length),
     enquiries: enquiries.length,
   };
 }
@@ -104,9 +109,10 @@ function renderBreakdown(container, values) {
 function renderMetrics(summary) {
   const metrics = [
     ["Opportunities", summary.opportunities],
-    ["Sent", summary.sent],
-    ["Responses", summary.responses],
-    ["Positive outcomes", summary.positive],
+    ["Human reply rate", summary.humanRate],
+    ["Positive response rate", summary.positiveRate],
+    ["Commercial positive rate", summary.commercialRate],
+    ["Booking conversion", "Unverified"],
     ["Website enquiries", summary.enquiries],
   ];
   const container = document.querySelector("[data-metrics]");
@@ -144,7 +150,7 @@ function renderRecords(rows) {
       record.stream || "Other / unmapped",
       status,
       displayDate(record.sentDate),
-      record.outcomeType || "—",
+      record.standardisedOutcome || "—",
       displayDate(record.responseDate),
       displayDate(record.lastActivityDate),
       record.responseOutcome || "—",
@@ -173,7 +179,7 @@ function render() {
   );
   renderBreakdown(
     document.querySelector("[data-outcome-breakdown]"),
-    countBy(filtered.rows.filter((row) => row.outcomeType), (row) => row.outcomeType, "Not recorded")
+    countBy(filtered.rows.filter((row) => row.standardisedOutcome && row.reportingCohort !== "Duplicate"), (row) => row.standardisedOutcome, "Not recorded")
   );
   renderBreakdown(
     document.querySelector("[data-enquiry-breakdown]"),
