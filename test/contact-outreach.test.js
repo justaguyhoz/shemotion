@@ -190,7 +190,7 @@ test("outreach bridge retries one transient Apps Script 404", async () => {
 test("date filters use last activity, response and sent dates in priority order", () => {
   const rows = [
     { status: "Sent", sentDate: "2026-09-01", responseDate: "", lastActivityDate: "", outcomeType: "", responseOutcome: "" },
-    { status: "Replied", sentDate: "2026-09-01", responseDate: "2026-09-20", lastActivityDate: "2026-09-22", outcomeType: "Positive", responseOutcome: "Accepted" },
+    { status: "Replied", sentDate: "2026-09-01", responseDate: "2026-09-20", lastActivityDate: "2026-09-22", reportingCohort: "Other", replyClassification: "Other positive", standardisedOutcome: "PR or media success", responseOutcome: "Accepted" },
   ];
   const snapshot = { tracker: { rows }, enquiries: { items: [{ timestamp: "2026-09-23T00:00:00.000Z", category: "Booking" }] } };
   assert.equal(recordActivityDate(rows[1]), "2026-09-22");
@@ -200,9 +200,9 @@ test("date filters use last activity, response and sent dates in priority order"
   assert.equal(filtered.enquiries.length, 1);
   assert.deepEqual(summarise(filtered.rows, filtered.enquiries), {
     opportunities: 1,
-    sent: 1,
-    responses: 1,
-    positive: 1,
+    humanRate: "100.0%",
+    positiveRate: "100.0%",
+    commercialRate: "Unavailable",
     enquiries: 1,
   });
 });

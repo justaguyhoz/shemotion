@@ -14,6 +14,9 @@ const TRACKER_FIELDS = [
   "coverageBacklinkUrl",
   "stream",
   "outcomeType",
+  "standardisedOutcome",
+  "reportingCohort",
+  "replyClassification",
   "responseDate",
   "lastActivityDate",
 ];
