@@ -1,0 +1,41 @@
+{
+  "base": "http://127.0.0.1:8790",
+  "responsive": [
+    {
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "width": 430,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "overflow": false
+    }
+  ],
+  "validation": true,
+  "retry_preserves_submission_id": true,
+  "events_source_path": true,
+  "explicit_optional_consent": true,
+  "success_and_another": true,
+  "homepage_regression": true,
+  "browser_errors": [],
+  "real_enquiries_sent": 0
+}

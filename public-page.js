@@ -1,10 +1,12 @@
 import { setupFloralMotion } from "./floral-motion.js";
 import { addCustomEventClickTracking, trackCustomEvent } from "./tracking.js";
 import { captureContactAttribution } from "./attribution.js";
+import { setupContactForm } from "./contact-form.js";
 
 import { setupNavigation } from "./navigation.js";
 
-captureContactAttribution();
+const contactAttribution = captureContactAttribution();
+setupContactForm(document, fetch, contactAttribution);
 setupNavigation();
 setupFloralMotion();
 

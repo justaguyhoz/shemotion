@@ -18,7 +18,7 @@ await writeFile(new URL("404.html", output), pageDocument({
   body: '<main id="top"><section class="page-hero section-pad"><div class="section-heading"><h1>A little off the path</h1><p>This page is not available. You can return home or explore our upcoming experiences.</p><div class="event-detail-actions"><a class="button" href="/">Shemotion home</a><a class="button button-ghost" href="/events/">Explore events</a></div></div></section></main>',
 }));
 
-for (const file of ["index.html", "styles.css", "v3.css", "script.js", "floral-motion.js", "tracking.js", "public-page.js", "navigation.js", "attribution.js", "calendar.js", "recurrence.js", "event-lifecycle.js", "event-booking.js", "robots.txt", "_redirects"]) {
+for (const file of ["index.html", "styles.css", "v3.css", "script.js", "contact-form.js", "floral-motion.js", "tracking.js", "public-page.js", "navigation.js", "attribution.js", "calendar.js", "recurrence.js", "event-lifecycle.js", "event-booking.js", "robots.txt", "_redirects"]) {
   await cp(new URL(`../${file}`, import.meta.url), new URL(file, output));
 }
 

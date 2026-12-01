@@ -1,6 +1,7 @@
 import { getUpcomingPublicEvents } from "../../shared/event-store.js";
 import { SITE_URL, escapeHtml, eventDescription, formatEventDate, formatEventTime, htmlResponse, pageDocument } from "../../shared/public-pages.js";
 import { eventBookingPresentation, eventImageUrl } from "../../event-booking.js";
+import { renderEventInterestForm } from "../../shared/event-interest-form.js";
 
 function eventCard(event) {
   const detailUrl = event.slug ? `/events/${encodeURIComponent(event.slug)}/` : null;
@@ -27,9 +28,9 @@ export async function onRequestGet({ env }) {
     const seen = new Set();
     const events = expanded.filter((event) => event.slug && !seen.has(event.slug) && seen.add(event.slug));
     const content = events.length ? events.map(eventCard).join("") : '<p class="events-empty">New Shemotion dates are coming soon.</p>';
-    const body = `<main id="top"><section class="events page-hero section-pad"><div class="section-heading"><h1>Shemotion Classes &amp; Workshops</h1><p>Women-only movement and embodiment experiences across the Gold Coast.</p></div><div class="events-page-grid">${content}</div><p class="page-back-link"><a href="/">Back to Shemotion home</a></p></section></main>`;
+    const body = `<main id="top"><section class="events page-hero section-pad"><div class="section-heading"><h1>Shemotion Classes &amp; Workshops</h1><p>Women-only movement and embodiment experiences across the Gold Coast.</p></div><div class="events-page-grid">${content}</div><p class="page-back-link"><a href="/">Back to Shemotion home</a></p></section>${renderEventInterestForm()}</main>`;
     return htmlResponse(pageDocument({ title: "Shemotion Events | Gold Coast Women's Movement Experiences", description: "Discover upcoming Shemotion movement and embodiment events, workshops and women-only experiences across the Gold Coast.", canonical: `${SITE_URL}/events/`, body }), 200, "no-store");
   } catch {
-    return htmlResponse(pageDocument({ title: "Shemotion Events", description: "Upcoming Shemotion events on the Gold Coast.", canonical: `${SITE_URL}/events/`, body: '<main><section class="page-hero section-pad"><div class="section-heading"><h1>Upcoming Shemotion Events</h1><p>Events are temporarily unavailable. Please check back soon.</p></div></section></main>' }), 500);
+    return htmlResponse(pageDocument({ title: "Shemotion Events", description: "Upcoming Shemotion events on the Gold Coast.", canonical: `${SITE_URL}/events/`, body: `<main><section class="page-hero section-pad"><div class="section-heading"><h1>Upcoming Shemotion Events</h1><p>Events are temporarily unavailable. Please check back soon.</p></div></section>${renderEventInterestForm()}</main>` }), 500);
   }
 }
