@@ -11,3 +11,11 @@ Validation: 138 individual tests pass; production build and diff checks pass. Br
 [Desktop screenshot](events-form-1440.jpg) · [Mobile screenshot](events-form-375.jpg) · [Browser checks](checks.json)
 
 Baseline: `e19cf799e395d4bc34da1fc248d5e127f5b78cdb`. Review branch: `codex/events-expression-of-interest`.
+
+## Left-alignment correction
+
+The Events page now uses left alignment for its heading, introduction, empty-state message, back link and expression-of-interest heading. The form button is positioned at the left on desktop as well as mobile. The correction is scoped to the Events listing page; homepage, event details and other public pages retain their styling.
+
+Build and all 138 tests pass. Computed alignment and horizontal overflow checked at 320, 375, 390, 430, 768, 1024 and 1440px.
+
+[Updated mobile page](events-left-375.jpg) · [Updated desktop page](events-left-1440.jpg)
